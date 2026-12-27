@@ -1,0 +1,133 @@
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace Gym
+{
+    partial class MainForm
+    {
+        private ComboBox cbSearch;
+        private TextBox txtSearch;
+        private Button btnAll;
+        private Button btnActive;
+        private Button btnNew;
+        private DataGridView dgvMembers;
+        private Label lblHelp;
+        private Button btnCount;
+        private Button btnLogout;
+
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            Font = new Font("Segoe UI", 11);
+            ForeColor = Color.MidnightBlue;
+            BackColor = Color.WhiteSmoke;
+            Text = "نادي المدى   |   سجل المشتركين";
+            RightToLeft = RightToLeft.Yes;
+            RightToLeftLayout = true;
+            StartPosition = FormStartPosition.CenterScreen;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            ClientSize = new Size(948, 490);
+            cbSearch = new ComboBox();
+            cbSearch.Name = "cbSearch";
+            cbSearch.Location = new Point(16, 38);
+            cbSearch.Size = new Size(140, 32);
+            cbSearch.TabIndex = 0;
+            cbSearch.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbSearch.Items.AddRange(new object[] { "الرقم", "الاسم", "الجوال", "الاشتراك", "الحالة" });
+            this.Controls.Add(cbSearch);
+            cbSearch.SelectedIndexChanged += cbSearch_SelectedIndexChanged;
+            txtSearch = new TextBox();
+            txtSearch.Name = "txtSearch";
+            txtSearch.Location = new Point(168, 38);
+            txtSearch.Size = new Size(323, 32);
+            txtSearch.TabIndex = 1;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            this.Controls.Add(txtSearch);
+            btnAll = new Button();
+            btnAll.Name = "btnAll";
+            btnAll.Location = new Point(510, 34);
+            btnAll.Size = new Size(80, 40);
+            btnAll.TabIndex = 3;
+            btnAll.Text = "الكل";
+            btnAll.BackColor = Color.Teal;
+            btnAll.ForeColor = Color.White;
+            btnAll.FlatStyle = FlatStyle.Flat;
+            btnAll.Click += btnAll_Click;
+            this.Controls.Add(btnAll);
+            btnActive = new Button();
+            btnActive.Name = "btnActive";
+            btnActive.Location = new Point(600, 34);
+            btnActive.Size = new Size(110, 40);
+            btnActive.TabIndex = 4;
+            btnActive.Text = "الفعّالون";
+            btnActive.BackColor = Color.Teal;
+            btnActive.ForeColor = Color.White;
+            btnActive.FlatStyle = FlatStyle.Flat;
+            btnActive.Click += btnActive_Click;
+            this.Controls.Add(btnActive);
+            btnNew = new Button();
+            btnNew.Name = "btnNew";
+            btnNew.Location = new Point(720, 34);
+            btnNew.Size = new Size(210, 40);
+            btnNew.TabIndex = 5;
+            btnNew.Text = "مشترك جديد   Ctrl + N";
+            btnNew.BackColor = Color.Teal;
+            btnNew.ForeColor = Color.White;
+            btnNew.FlatStyle = FlatStyle.Flat;
+            btnNew.Click += btnNew_Click;
+            this.Controls.Add(btnNew);
+            dgvMembers = new DataGridView();
+            dgvMembers.Name = "dgvMembers";
+            dgvMembers.Location = new Point(16, 94);
+            dgvMembers.Size = new Size(914, 320);
+            dgvMembers.TabIndex = 6;
+            dgvMembers.ReadOnly = true;
+            dgvMembers.AllowUserToAddRows = false;
+            dgvMembers.AllowUserToDeleteRows = false;
+            dgvMembers.BackgroundColor = Color.White;
+            dgvMembers.DoubleClick += dgvMembers_DoubleClick;
+            this.Controls.Add(dgvMembers);
+            dgvMembers.Font = new Font("Segoe UI", 9);
+            dgvMembers.RowHeadersVisible = false;
+            dgvMembers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMembers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvMembers.MultiSelect = false;
+            lblHelp = new Label();
+            lblHelp.Name = "lblHelp";
+            lblHelp.Location = new Point(18, 429);
+            lblHelp.Size = new Size(580, 36);
+            lblHelp.TabIndex = 7;
+            lblHelp.Text = "انقر مرتين على المشترك لتعديل بياناته أو تجديد اشتراكه";
+            lblHelp.TextAlign = ContentAlignment.MiddleLeft;
+            this.Controls.Add(lblHelp);
+            btnCount = new Button();
+            btnCount.Name = "btnCount";
+            btnCount.Location = new Point(610, 428);
+            btnCount.Size = new Size(150, 40);
+            btnCount.TabIndex = 8;
+            btnCount.Text = "عدد النتائج";
+            btnCount.BackColor = Color.Teal;
+            btnCount.ForeColor = Color.White;
+            btnCount.FlatStyle = FlatStyle.Flat;
+            btnCount.Click += btnCount_Click;
+            this.Controls.Add(btnCount);
+            btnLogout = new Button();
+            btnLogout.Name = "btnLogout";
+            btnLogout.Location = new Point(775, 428);
+            btnLogout.Size = new Size(155, 40);
+            btnLogout.TabIndex = 9;
+            btnLogout.Text = "تسجيل الخروج";
+            btnLogout.BackColor = Color.Teal;
+            btnLogout.ForeColor = Color.White;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Click += btnLogout_Click;
+            this.Controls.Add(btnLogout);
+            KeyPreview = true;
+            KeyDown += MainForm_KeyDown;
+            Load += MainForm_Load;
+            ResumeLayout(false);
+        }
+    }
+}
+
